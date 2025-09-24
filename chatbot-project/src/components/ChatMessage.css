@@ -1,0 +1,32 @@
+.chat-robot-container, .chat-user-container{
+    gap: 20px;
+    font-size: 16px;
+}
+.chat-robot-container{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+.chat-user-container{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+.chat-robot-container p, .chat-user-container p{
+    background-color: #f1f0f0;
+    padding: 10px;
+    border-radius: 10px;
+    padding:20px 25px;
+    max-width: 70%;
+   
+}
+.chat-robot-container img, .chat-user-container img{
+    width: 45px;
+}
+
+.user-profile-image{
+height:45px;
+border-radius: 45px;
+object-fit: cover;
+}
+

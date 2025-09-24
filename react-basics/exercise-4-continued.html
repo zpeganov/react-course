@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <style>
+        body{
+            font-family: 'arial';
+            font-weight: lighter;
+
+        }
+        .input-container{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            width: 200px;
+        }
+
+        .input-container input{
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+        }
+        .button-container button{
+            background-color:rgb(0,123,255);
+            color:white;
+            border:none;
+            font-size: 20px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+
+ function App(){
+    const [time, setTime] = React.useState(dayjs().format('HH:mm:ss'));
+    React.useEffect(() => {
+        setInterval(() => {
+            setTime(dayjs().format('HH:mm:ss'));
+            console.log('run code');
+        }, 1000);
+    }, []);
+
+    
+    const [showPassword, setShowPassword] = React.useState(false);
+    function handleClick(){
+        setShowPassword(!showPassword);
+        console.log("password changed");
+        console.log(showPassword);
+    }
+    
+  return(
+    <div>
+        <h1>Hello, welcome to my website</h1>
+        <div className="input-container">
+            <input placeholder="email"/>
+            <input placeholder="password" 
+             type = {showPassword ? 'text' : 'password'}/>
+        </div>
+        <div className="show-password-container">
+            <button
+            onClick={handleClick}
+            >Show Password</button>
+        </div>
+        <div className="button-container">
+        <button>Log in</button>
+        <button>Sign up</button>
+        </div>
+    </div>
+    
+
+  );
+
+ }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
