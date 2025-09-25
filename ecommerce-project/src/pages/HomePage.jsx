@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
-import { Header } from '../components/Header.jsx';
-import { formatMoney} from '../utils/money.js';
+import { Header } from '../components/Header';
+import { formatMoney} from '../utils/money';
 
 import './HomePage.css'
 import checkmarkIcon from '../assets/images/icons/checkmark.png'
