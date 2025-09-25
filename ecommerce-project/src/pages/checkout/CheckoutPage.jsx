@@ -4,9 +4,11 @@ import './CheckoutPage.css'
 export function CheckoutPage() {
     return (
         <>
+            <link rel="icon" type="image/svg+xml" href="cart-favicon.png" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             <CheckoutHeader />
 
-        <title>Checkout</title>
+            <title>Checkout</title>
 
             <div className="checkout-page">
                 <div className="page-title">Review your order</div>
