@@ -16,8 +16,8 @@ export function CheckoutPage({ cart }) {
 
                 <div className="checkout-grid">
                     <div className="order-summary">
-                        {cart.forEach((cartItem) => {
-                             <div key={cartItem.product.id} className="cart-item-container">
+                        {cart.map((cartItem) => {
+                             return(<div key={cartItem.product.id} className="cart-item-container">
                             <div className="delivery-date">
                                 Delivery date: Tuesday, June 21
                             </div>
@@ -92,7 +92,7 @@ export function CheckoutPage({ cart }) {
                                 </div>
                             </div>
                         </div>
-                        })}
+                        )})}
 
                     </div>
 
