@@ -7,17 +7,23 @@ import checkmarkIcon from '../assets/images/icons/checkmark.png'
 
 export function HomePage() {
     const [products, setProducts] = useState([]);
+    const [cart, setCart] = useState([]);
     useEffect(() => {
-            axios.get('http://localhost:3000/api/products')
+        axios.get('http://localhost:3000/api/products')
         .then((response) => {
             setProducts(response.data);
+        });
+        
+        axios.get('http://localhost:3000/api/cart-items')
+        .then((response) => {
+            setCart(response.data);
         });
     }, []);
     return (
         <>
             <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <Header />
+            <Header cart={cart} />
             <title>Ecommerce Project</title>
             <div className="home-page">
                 <div className="products-grid">
