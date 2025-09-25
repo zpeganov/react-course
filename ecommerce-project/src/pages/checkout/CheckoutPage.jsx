@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import axios from 'axios';
-import { useState, useEffect, use } from 'react';
+import { useState, useEffect } from 'react';
 import { formatMoney } from '../../utils/money.js';
 import { CheckoutHeader } from './CheckoutHeader.jsx';
 import './CheckoutPage.css'
@@ -15,6 +15,7 @@ export function CheckoutPage({ cart }) {
             });
         axios.get('/api/payment-summary')
             .then((response) => {
+                console.log(response.data);
                 setPaymentSummary(response.data);
             });
 
@@ -102,6 +103,10 @@ export function CheckoutPage({ cart }) {
                         })}
 
                     </div>
+                      <div className="payment-summary">
+                        <div className="payment-summary-title">
+                            Payment Summary
+                        </div>
                     {paymentSummary && (
                         <>
                             <div className="payment-summary-row">
@@ -143,14 +148,8 @@ export function CheckoutPage({ cart }) {
                             </button>
                         </>
                     )}
-                    <div className="payment-summary">
-                        <div className="payment-summary-title">
-                            Payment Summary
-                        </div>
-
-
-                    </div>
                 </div>
+            </div>
             </div>
         </>
     );
