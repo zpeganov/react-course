@@ -1,34 +1,21 @@
-import { formatMoney } from '../../utils/money.js';
-import dayjs from 'dayjs'
 import { OrderDetailsGrid } from './OrderDetailsGrid.jsx';
+import { OrderHeader } from './OrderHeader';
+import { Fragment } from 'react';
 
-export function OrdersGrid({ orders}) {
+export function OrdersGrid({ orders }) {
     return (
         <div className="orders-grid">
             {orders.map((order) => {
                 return (
-                    <div key={order.id} className="order-container">
-                        <div className="order-header">
-                            <div className="order-header-left-section">
-                                <div className="order-date">
-                                    <div className="order-header-label">Order Placed:</div>
-                                    <div>{dayjs(order.orderTime).format('MMMM D')}</div>
-                                </div>
-                                <div className="order-total">
-                                    <div className="order-header-label">Total:</div>
-                                    <div>{formatMoney(order.totalCostCents)}</div>
-                                </div>
-                            </div>
-
-                            <div className="order-header-right-section">
-                                <div className="order-header-label">Order ID:</div>
-                                <div>{order.id}</div>
-                            </div>
-                        </div>
+                    <Fragment key={order.id}>
+                    <div className="order-container">
+                        <OrderHeader order={order} />
                         <OrderDetailsGrid order={order} />
                     </div>
+                    </Fragment>
                 )
             })}
+          
 
         </div>
 

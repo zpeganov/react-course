@@ -8,7 +8,6 @@ export function DeliveryOptions({ cartItem, deliveryOptions }) {
                 Choose a delivery option:
             </div>
             {deliveryOptions.map((deliveryOption) => {
-                console.log(deliveryOption);
                 let priceString = 'FREE Shipping';
                 if (deliveryOption.priceCents > 0) {
                     priceString = `${formatMoney(deliveryOption.priceCents)} - shipping`;

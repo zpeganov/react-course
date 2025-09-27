@@ -7,9 +7,12 @@ import searchIcon from '../assets/images/icons/search-icon.png'
 
 export function Header({ cart }) {
     let totalQuantity = 0;
-    cart.forEach((item) => {
-        totalQuantity += item.quantity;
-    });
+    console.log(cart);
+    if (cart) {
+        cart.forEach((cartItem) => {
+            totalQuantity += cartItem.quantity;
+        });
+    }
     return (
         <>
             <div className="header">

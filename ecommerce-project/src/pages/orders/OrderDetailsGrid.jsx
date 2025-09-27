@@ -1,6 +1,7 @@
-import dayjs from 'dayjs';
 import { Link } from 'react-router';
 import buyAgainIcon from '../../assets/images/icons/buy-again.png'
+import { Fragment } from 'react';
+import { DeliveryDate } from './DeliveryDate.jsx';
 
 export function OrderDetailsGrid({ order }) {
     return (
@@ -16,9 +17,7 @@ export function OrderDetailsGrid({ order }) {
                             <div className="product-name">
                                 {orderProduct.product.name}
                             </div>
-                            <div className="product-delivery-date">
-                                Arriving on: {dayjs(orderProduct.estimatedDeliveryTimeMs).format('MMMM D')}
-                            </div>
+                          <DeliveryDate orderProduct={orderProduct} />
                             <div className="product-quantity">
                                 Quantity: {orderProduct.quantity}
                             </div>
@@ -29,7 +28,7 @@ export function OrderDetailsGrid({ order }) {
                         </div>
 
                         <div className="product-actions">
-                            <Link to="/tracking">
+                            <Link to={`/tracking/${order.id}/${orderProduct.product.id}`}>
                                 <button className="track-package-button button-secondary">
                                     Track package
                                 </button>
